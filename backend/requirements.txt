@@ -5,15 +5,15 @@ pydantic==2.10.4
 pydantic-settings==2.7.0
 python-multipart==0.0.20
 
-# Data & ML Inference (pin to Colab versions when loading .pkl/.keras artifacts)
+# Data & ML Inference (CPU-only XGBoost avoids ~300 MB CUDA/NCCL bloat on Linux)
 numpy>=1.26.4,<2.3.0
 pandas>=2.2.2
 scikit-learn>=1.5.0
-xgboost>=2.1.0
+xgboost-cpu>=2.1.0
 joblib>=1.4.2
 
 # Optional deep learning & explainability (required for ANN/LSTM/Autoencoder/SHAP/LIME)
-# Uncomment when running with exported .keras models:
+# Uncomment when running locally/Docker with exported .keras models:
 # tensorflow==2.22.0
 # shap>=0.46.0
 # lime>=0.2.0.1
@@ -22,8 +22,3 @@ joblib>=1.4.2
 SQLAlchemy==2.0.36
 alembic==1.14.0
 psycopg2-binary==2.9.10
-
-# Testing
-pytest==8.3.4
-pytest-cov==6.0.0
-httpx==0.28.1
