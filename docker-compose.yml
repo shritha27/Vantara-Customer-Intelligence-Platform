@@ -1,0 +1,52 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: vantara_postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-vantara}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-vantara_secret}
+      POSTGRES_DB: ${POSTGRES_DB:-vantara}
+    ports:
+      - "5432:5432"
+    volumes:
+      - vantara_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-vantara} -d ${POSTGRES_DB:-vantara}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: vantara_backend
+    environment:
+      APP_ENV: production
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-vantara}:${POSTGRES_PASSWORD:-vantara_secret}@postgres:5432/${POSTGRES_DB:-vantara}
+      MODELS_DIR: /app/models
+      DATA_DIR: /app/data
+      RESULTS_DIR: /app/results
+      CORS_ORIGINS: http://localhost:5173,http://localhost:80,http://localhost
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./models:/app/models:ro
+      - ./data:/app/data:ro
+      - ./results:/app/results:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: vantara_frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+
+volumes:
+  vantara_pgdata:

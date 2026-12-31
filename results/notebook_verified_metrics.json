@@ -1,0 +1,362 @@
+{
+  "source": "Vantara_Final.ipynb executed cell outputs",
+  "source_note": "Extracted verbatim from completed notebook outputs. Live CSV/model artifact files must be exported from Colab into models/, data/, and results/ to enable live inference and customer-level queries.",
+  "project": {
+    "name": "VANTARA",
+    "subtitle": "AI-Powered Customer Intelligence Platform",
+    "dataset": "Online Retail II",
+    "clv_terminology": "Predicted 90-Day Revenue (90-day future revenue proxy)",
+    "churn_definition": "No purchase observed during the 90-day future window following the cutoff date (historical no-purchase churn proxy).",
+    "product_recommendations_status": "planned_future_enhancement"
+  },
+  "dates": {
+    "transaction_start": "2009-12-01 07:45:00",
+    "transaction_end": "2011-12-09 12:50:00",
+    "reference_date_rfm": "2011-12-10 12:50:00",
+    "churn_clv_cutoff_date": "2011-09-10 12:50:00",
+    "future_window_end_date": "2011-12-09 12:50:00",
+    "future_window_days": 90
+  },
+  "dataset_summary": {
+    "raw_rows": 1067371,
+    "removed_rows": 287946,
+    "duplicate_rows_removed": 34335,
+    "missing_customer_id_rows": 243007,
+    "missing_description_rows": 4382,
+    "cleaned_rows": 779425,
+    "unique_customers_full": 5878,
+    "unique_products": 4631,
+    "total_invoices": 36969,
+    "total_revenue": 17374804.27,
+    "average_order_value": 469.98,
+    "point_in_time_customers": 5281,
+    "train_size": 4224,
+    "test_size": 1057,
+    "churn_positive_count": 2989,
+    "churn_negative_count": 2292,
+    "churn_positive_pct": 56.599129,
+    "churn_negative_pct": 43.400871,
+    "rfm_summary": {
+      "recency_mean": 201.33,
+      "recency_median": 96.0,
+      "frequency_mean": 6.29,
+      "frequency_median": 3.0,
+      "monetary_mean": 2955.9,
+      "monetary_median": 867.74,
+      "engagement_score_mean": 50.0
+    }
+  },
+  "feature_schemas": {
+    "churn_feature_columns": [
+      "Recency",
+      "Frequency",
+      "Monetary",
+      "Avg_Order_Value",
+      "Unique_Products",
+      "Total_Quantity"
+    ],
+    "clv_feature_columns": [
+      "Recency",
+      "Frequency",
+      "Monetary",
+      "Avg_Order_Value",
+      "Unique_Products",
+      "Total_Quantity"
+    ],
+    "segmentation_feature_columns": [
+      "Recency",
+      "Frequency",
+      "Monetary",
+      "Avg_Order_Value"
+    ],
+    "segmentation_log1p_columns": [
+      "Frequency",
+      "Monetary",
+      "Avg_Order_Value"
+    ],
+    "autoencoder_feature_columns": [
+      "Recency",
+      "Frequency",
+      "Monetary",
+      "Avg_Order_Value",
+      "Avg_Basket_Size",
+      "Unique_Products",
+      "Return_Rate"
+    ],
+    "lstm_sequence_months": [
+      "2010-10",
+      "2010-11",
+      "2010-12",
+      "2011-01",
+      "2011-02",
+      "2011-03",
+      "2011-04",
+      "2011-05",
+      "2011-06",
+      "2011-07",
+      "2011-08",
+      "2011-09"
+    ]
+  },
+  "churn_models": [
+    {
+      "model": "XGBoost",
+      "family": "Gradient Boosting",
+      "is_selected": true,
+      "accuracy": 0.731315,
+      "precision": 0.740061,
+      "recall": 0.809365,
+      "f1": 0.773163,
+      "roc_auc": 0.803954,
+      "cv_roc_auc_mean": 0.790382,
+      "cv_roc_auc_std": 0.00864,
+      "confusion_matrix": null,
+      "eval_split": "Stratified 80/20 test split (n=1,057)"
+    },
+    {
+      "model": "ANN",
+      "family": "Deep Learning (Keras MLP)",
+      "is_selected": false,
+      "accuracy": 0.740776,
+      "precision": 0.766447,
+      "recall": 0.779264,
+      "f1": 0.772803,
+      "roc_auc": 0.802366,
+      "cv_roc_auc_mean": null,
+      "cv_roc_auc_std": null,
+      "confusion_matrix": [[317, 142], [132, 466]],
+      "eval_split": "Stratified 80/20 test split (n=1,057)"
+    },
+    {
+      "model": "Logistic Regression",
+      "family": "Linear (StandardScaler Pipeline)",
+      "is_selected": false,
+      "accuracy": 0.737938,
+      "precision": 0.755167,
+      "recall": 0.794314,
+      "f1": 0.774246,
+      "roc_auc": 0.801043,
+      "cv_roc_auc_mean": 0.788921,
+      "cv_roc_auc_std": 0.010888,
+      "confusion_matrix": null,
+      "eval_split": "Stratified 80/20 test split (n=1,057)"
+    },
+    {
+      "model": "LightGBM",
+      "family": "Gradient Boosting",
+      "is_selected": false,
+      "accuracy": 0.730369,
+      "precision": 0.74114,
+      "recall": 0.804348,
+      "f1": 0.771451,
+      "roc_auc": 0.797444,
+      "cv_roc_auc_mean": 0.780546,
+      "cv_roc_auc_std": 0.008603,
+      "confusion_matrix": null,
+      "eval_split": "Stratified 80/20 test split (n=1,057)"
+    },
+    {
+      "model": "Random Forest",
+      "family": "Bagging Ensemble",
+      "is_selected": false,
+      "accuracy": 0.737938,
+      "precision": 0.743551,
+      "recall": 0.819398,
+      "f1": 0.779634,
+      "roc_auc": 0.796147,
+      "cv_roc_auc_mean": 0.78882,
+      "cv_roc_auc_std": 0.006769,
+      "confusion_matrix": null,
+      "eval_split": "Stratified 80/20 test split (n=1,057)"
+    },
+    {
+      "model": "LSTM",
+      "family": "Deep Learning (12-Month Sequence)",
+      "is_selected": false,
+      "accuracy": 0.746452,
+      "precision": 0.755418,
+      "recall": 0.816054,
+      "f1": 0.784566,
+      "roc_auc": 0.794535,
+      "cv_roc_auc_mean": null,
+      "cv_roc_auc_std": null,
+      "confusion_matrix": [[301, 158], [110, 488]],
+      "eval_split": "Stratified 80/20 test split (n=1,057)"
+    },
+    {
+      "model": "Decision Tree",
+      "family": "Tree Baseline",
+      "is_selected": false,
+      "accuracy": 0.693472,
+      "precision": 0.735395,
+      "recall": 0.715719,
+      "f1": 0.725424,
+      "roc_auc": 0.746634,
+      "cv_roc_auc_mean": 0.738494,
+      "cv_roc_auc_std": 0.005747,
+      "confusion_matrix": null,
+      "eval_split": "Stratified 80/20 test split (n=1,057)"
+    },
+    {
+      "model": "KNN",
+      "family": "Distance (k=5, StandardScaler Pipeline)",
+      "is_selected": false,
+      "accuracy": 0.680227,
+      "precision": 0.711726,
+      "recall": 0.730769,
+      "f1": 0.721122,
+      "roc_auc": 0.740032,
+      "cv_roc_auc_mean": 0.745482,
+      "cv_roc_auc_std": 0.014592,
+      "confusion_matrix": null,
+      "eval_split": "Stratified 80/20 test split (n=1,057)"
+    }
+  ],
+  "clv_models": [
+    {
+      "model": "Corrected Two-Stage 90-Day Revenue",
+      "stage": "Full test population (aligned IDs, n=1,057)",
+      "is_selected": true,
+      "mae": 437.43,
+      "rmse": 2496.17,
+      "r2": 0.6112,
+      "note": "Stage 1: Logistic Regression purchase probability (1 - P(churn)). Stage 2: GradientBoostingRegressor(loss='huber') on log1p positive spenders only (n=1,827 train)."
+    },
+    {
+      "model": "Gradient Boosting (Log, Positive Only)",
+      "stage": "Positive spenders only (n=459 test)",
+      "is_selected": false,
+      "mae": 501.76,
+      "rmse": 1242.35,
+      "r2": 0.5462,
+      "note": "Evaluated on Future_CLV_90D > 0 subset before combining with Stage 1."
+    },
+    {
+      "model": "Random Forest (Log, Positive Only)",
+      "stage": "Positive spenders only (n=459 test)",
+      "is_selected": false,
+      "mae": 524.88,
+      "rmse": 1387.87,
+      "r2": 0.4337,
+      "note": "Evaluated on Future_CLV_90D > 0 subset."
+    },
+    {
+      "model": "Random Forest (All Customers)",
+      "stage": "Full test population (n=1,057)",
+      "is_selected": false,
+      "mae": 584.12,
+      "rmse": 5604.02,
+      "r2": 0.0415,
+      "note": "Single-stage baseline; mean baseline R2 was -0.0006."
+    },
+    {
+      "model": "HistGradientBoosting (Log, Positive Only)",
+      "stage": "Positive spenders only (n=459 test)",
+      "is_selected": false,
+      "mae": 570.44,
+      "rmse": 1819.91,
+      "r2": 0.0262,
+      "note": "Evaluated on Future_CLV_90D > 0 subset."
+    },
+    {
+      "model": "Unaligned Two-Stage (Notebook Diagnostic)",
+      "stage": "Misaligned split diagnostic (Cell 58)",
+      "is_selected": false,
+      "mae": 672.6,
+      "rmse": 5096.4,
+      "r2": 0.2073,
+      "note": "Superseded by Corrected Two-Stage CLV after fixing Customer ID alignment."
+    }
+  ],
+  "segmentation": {
+    "selected_algorithm": "K-Means",
+    "selected_k": 2,
+    "silhouette_score": 0.352057,
+    "davies_bouldin_score": 1.078628,
+    "comparison": [
+      { "algorithm": "K-Means", "clusters": 2, "silhouette": 0.352057, "davies_bouldin": 1.078628 },
+      { "algorithm": "GMM", "clusters": 2, "silhouette": 0.306722, "davies_bouldin": 1.201781 },
+      { "algorithm": "DBSCAN", "clusters": 1, "silhouette": null, "davies_bouldin": null }
+    ],
+    "kmeans_k_sweep": [
+      { "k": 2, "silhouette": 0.352057, "davies_bouldin": 1.078628 },
+      { "k": 3, "silhouette": 0.297831, "davies_bouldin": 1.172491 },
+      { "k": 4, "silhouette": 0.301657, "davies_bouldin": 1.079672 },
+      { "k": 5, "silhouette": 0.275065, "davies_bouldin": 1.087051 },
+      { "k": 6, "silhouette": 0.284105, "davies_bouldin": 1.045047 },
+      { "k": 7, "silhouette": 0.27763, "davies_bouldin": 1.035424 }
+    ],
+    "profiles": [
+      {
+        "cluster_id": 0,
+        "name": "High-Value Active Customers",
+        "description": "Core loyal buyers with lower recency, high order frequency, larger basket spend, and higher average order value. Prioritize retention, VIP perks, and repeat-purchase momentum.",
+        "customer_count": 2829,
+        "customer_percentage": 48.13,
+        "avg_recency": 74.72,
+        "avg_frequency": 11.0,
+        "avg_monetary": 5671.77,
+        "avg_order_value": 530.16,
+        "estimated_total_revenue": 16045437.33
+      },
+      {
+        "cluster_id": 1,
+        "name": "Low-Value At-Risk Customers",
+        "description": "Less active or infrequent buyers with long gaps since their last order and smaller historical spend. Target selectively with cost-efficient reactivation campaigns.",
+        "customer_count": 3049,
+        "customer_percentage": 51.87,
+        "avg_recency": 318.81,
+        "avg_frequency": 1.92,
+        "avg_monetary": 436.0,
+        "avg_order_value": 250.66,
+        "estimated_total_revenue": 1329364.0
+      }
+    ]
+  },
+  "anomaly_detection": {
+    "algorithm": "Autoencoder (7->5->3->5->7)",
+    "threshold_percentile": 95,
+    "threshold_value": 0.47746984277037074,
+    "total_customers": 5878,
+    "normal_count": 5584,
+    "normal_percentage": 94.998299,
+    "anomaly_count": 294,
+    "anomaly_percentage": 5.001701,
+    "final_train_loss": 0.147,
+    "final_val_loss": 0.1589,
+    "reconstruction_error_stats": {
+      "mean": 0.14915,
+      "std": 0.20934,
+      "min": 0.000269,
+      "q25": 0.039566,
+      "median": 0.091783,
+      "q75": 0.182343,
+      "p95": 0.47747,
+      "max": 4.506773
+    }
+  },
+  "explainability_samples": {
+    "representative_customers": [
+      { "label": "Low Risk", "customer_id": 15513, "predicted_churn_probability": 0.0196 },
+      { "label": "Borderline", "customer_id": 16464, "predicted_churn_probability": 0.5 },
+      { "label": "High Risk", "customer_id": 12737, "predicted_churn_probability": 0.9815 }
+    ],
+    "shap_high_risk_12737": [
+      { "feature": "Recency", "abs_importance": 1.383778 },
+      { "feature": "Total_Quantity", "abs_importance": 0.840731 },
+      { "feature": "Avg_Order_Value", "abs_importance": 0.454614 },
+      { "feature": "Monetary", "abs_importance": 0.448848 },
+      { "feature": "Unique_Products", "abs_importance": 0.408542 },
+      { "feature": "Frequency", "abs_importance": 0.164817 }
+    ],
+    "lime_high_risk_12737": [
+      { "rule": "Recency > 325.25", "weight": 0.31815 },
+      { "rule": "Total_Quantity <= 170.00", "weight": 0.080362 },
+      { "rule": "Unique_Products <= 18.00", "weight": 0.064989 },
+      { "rule": "Avg_Order_Value > 413.95", "weight": 0.037829 },
+      { "rule": "Monetary > 2087.35", "weight": -0.020836 },
+      { "rule": "1.00 < Frequency <= 3.00", "weight": 0.008345 }
+    ],
+    "pdp_features": ["Recency", "Frequency", "Monetary"]
+  }
+}

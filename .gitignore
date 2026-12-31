@@ -1,0 +1,54 @@
+# Environment variables & secrets (keep *.example templates)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+secrets*.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Local Databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
+
+# Logs & temporary files
+*.log
+tmp/
+temp/
+
+# Exported ML artifacts / datasets (large binaries or customer-level CSVs)
+# Store large model binaries (>100 MB) in Git LFS, cloud object storage, or Hugging Face Hub.
+# Small non-sensitive artifacts within GitHub limits can be tracked selectively if needed.
+models/*.pkl
+models/*.keras
+models/model_metadata.json
+data/*.csv
+data/*.parquet
+results/*.csv
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
