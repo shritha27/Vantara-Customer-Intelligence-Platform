@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import logging
+from pathlib import Path
 from typing import Any, Dict
 
 import pandas as pd
@@ -10,11 +11,17 @@ from app.core.config import get_settings
 
 logger = logging.getLogger("vantara.analytics")
 
+BUNDLED_METRICS_PATH = (
+    Path(__file__).resolve().parents[1] / "data" / "notebook_verified_metrics.json"
+)
+
 
 def load_verified_notebook_metrics() -> Dict[str, Any]:
     """Load verbatim metrics extracted from Vantara_Final.ipynb outputs."""
     settings = get_settings()
     nb_path = settings.resolved_results_dir / "notebook_verified_metrics.json"
+    if not nb_path.exists():
+        nb_path = BUNDLED_METRICS_PATH
     if not nb_path.exists():
         return {"source": "unavailable", "note": "notebook_verified_metrics.json not found"}
     with open(nb_path, encoding="utf-8") as f:

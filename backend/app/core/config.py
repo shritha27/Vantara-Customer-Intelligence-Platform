@@ -40,7 +40,11 @@ class Settings(BaseSettings):
     )
 
     database_url: str = Field(
-        default=f"sqlite:///{(BACKEND_DIR / 'vantara.db').as_posix()}"
+        default=(
+            "sqlite:////tmp/vantara.db"
+            if os.getenv("VERCEL")
+            else f"sqlite:///{(BACKEND_DIR / 'vantara.db').as_posix()}"
+        )
     )
 
     models_dir: str = str(PROJECT_ROOT / "models")
